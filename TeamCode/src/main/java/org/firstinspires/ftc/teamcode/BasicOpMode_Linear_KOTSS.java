@@ -62,6 +62,8 @@ public class BasicOpMode_Linear_KOTSS extends LinearOpMode {
     private DcMotor launcher1 = null;
     private DcMotor intake1 = null;
     private DcMotor launcher2 = null;
+    private DcMotor launcher3 = null;
+    private DcMotor launcher4 = null;
     private DcMotor intake2 = null;
     @Override
     public void runOpMode() {
@@ -76,6 +78,8 @@ public class BasicOpMode_Linear_KOTSS extends LinearOpMode {
         launcher1 = hardwareMap.get(DcMotor.class, "launcher1");
         intake1 = hardwareMap.get(DcMotor.class, "intake1");
         launcher2 = hardwareMap.get(DcMotor.class, "launcher2");
+        launcher3 = hardwareMap.get(DcMotor.class, "launcher3");
+        launcher4 = hardwareMap.get(DcMotor.class, "launcher4");
         intake2 = hardwareMap.get(DcMotor.class, "intake2");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // Pushing the left stick forward MUST make robot go forward. So adjust these two lines based on your first test drive.
@@ -114,7 +118,7 @@ public class BasicOpMode_Linear_KOTSS extends LinearOpMode {
             rightPower   = Range.clip(drive - turn, -1.0, 1.0) ;
 
             launcher1.setPower(gamepad1.right_trigger);
-
+            launcher2.setPower(gamepad1.right_trigger);
             intake1.setPower(gamepad1.left_trigger);
 
 
