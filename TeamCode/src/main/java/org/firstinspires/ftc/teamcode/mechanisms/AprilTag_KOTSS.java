@@ -48,8 +48,9 @@ public class AprilTag_KOTSS {
 
     public List<AprilTagDetection> getDetectedTags() {
         return detectedTags;
-    }
+    }}
 
+   /*
     public AprilTagDetection getTagBySpecificId(int id) {
         for (AprilTagDetection detection : detectedTags) {
             if (detection.id == id){
@@ -65,3 +66,4 @@ public class AprilTag_KOTSS {
     }
 }
 
+*/

@@ -77,17 +77,23 @@ public class BasicOpMode_Linear_KOTSS extends LinearOpMode {
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
         launcher1 = hardwareMap.get(DcMotor.class, "launcher1");
         intake1 = hardwareMap.get(DcMotor.class, "intake1");
+        intake2 = hardwareMap.get(DcMotor.class, "intake2");
+        launcher4 = hardwareMap.get(DcMotor.class, "launcher4");
         launcher2 = hardwareMap.get(DcMotor.class, "launcher2");
         launcher3 = hardwareMap.get(DcMotor.class, "launcher3");
-        launcher4 = hardwareMap.get(DcMotor.class, "launcher4");
-        intake2 = hardwareMap.get(DcMotor.class, "intake2");
+
+
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // Pushing the left stick forward MUST make robot go forward. So adjust these two lines based on your first test drive.
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
         leftDrive.setDirection(DcMotor.Direction.REVERSE);
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
-        launcher1.setDirection(DcMotor.Direction.REVERSE);
-        launcher2.setDirection(DcMotor.Direction.FORWARD);
+        launcher1.setDirection(DcMotor.Direction.FORWARD);
+        launcher2.setDirection(DcMotor.Direction.REVERSE);
+        launcher3.setDirection(DcMotor.Direction.REVERSE);
+        launcher4.setDirection(DcMotor.Direction.REVERSE);
+        intake1.setDirection(DcMotor.Direction.REVERSE);
+        intake2.setDirection(DcMotor.Direction.REVERSE);
         // Wait for the game to start (driver presses START)
         waitForStart();
         runtime.reset();
@@ -118,9 +124,20 @@ public class BasicOpMode_Linear_KOTSS extends LinearOpMode {
             rightPower   = Range.clip(drive - turn, -1.0, 1.0) ;
 
             launcher1.setPower(gamepad1.right_trigger);
+            launcher3.setPower(gamepad1.left_trigger);
             launcher2.setPower(gamepad1.right_trigger);
-            intake1.setPower(gamepad1.left_trigger);
+            launcher4.setPower(gamepad1.left_trigger);
+            if (gamepad1.right_bumper) {
+                intake1.setPower(100);
 
+            } else {
+                intake1.setPower(0);
+            }
+            if (gamepad1.left_bumper) {
+                intake2.setPower(100);
+            } else {
+                intake2.setPower(0);
+            }
 
             // Tank Mode uses one stick to control each wheel.
             // - This requires no math, but it is hard to drive forward slowly and keep straight.
