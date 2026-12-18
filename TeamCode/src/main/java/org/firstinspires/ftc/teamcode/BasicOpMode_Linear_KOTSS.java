@@ -65,6 +65,7 @@ public class BasicOpMode_Linear_KOTSS extends LinearOpMode {
     private DcMotor launcher3 = null;
     private DcMotor launcher4 = null;
     private DcMotor intake2 = null;
+    private Servo kicker = null;
     @Override
     public void runOpMode() {
         telemetry.addData("Status", "Initialized");
@@ -81,6 +82,7 @@ public class BasicOpMode_Linear_KOTSS extends LinearOpMode {
         launcher4 = hardwareMap.get(DcMotor.class, "launcher4");
         launcher2 = hardwareMap.get(DcMotor.class, "launcher2");
         launcher3 = hardwareMap.get(DcMotor.class, "launcher3");
+        kicker = hardwareMap.get(Servo.class, "kicker");
 
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
@@ -119,7 +121,7 @@ public class BasicOpMode_Linear_KOTSS extends LinearOpMode {
             // POV Mode uses left stick to go forward, and right stick to turn.
             // - This uses basic math to combine motions and is easier to drive straight.
             double drive = -gamepad1.left_stick_y;
-            double turn  =  -gamepad1.right_stick_x;
+            double turn  =  - gamepad1.right_stick_x;
             leftPower    = Range.clip(drive + turn, -1.0, 1.0) ;
             rightPower   = Range.clip(drive - turn, -1.0, 1.0) ;
 
@@ -127,6 +129,13 @@ public class BasicOpMode_Linear_KOTSS extends LinearOpMode {
             launcher3.setPower(gamepad1.left_trigger);
             launcher2.setPower(gamepad1.right_trigger);
             launcher4.setPower(gamepad1.left_trigger);
+            telemetry.addData("Servo Position", kicker.getPosition());
+            if (gamepad1.dpad_up) {
+                kicker.setPosition((kicker.getPosition() + 0.01));
+            }
+            if (gamepad1.dpad_down) {
+                kicker.setPosition((kicker.getPosition() - 0.01));
+            }
             if (gamepad1.right_bumper) {
                 intake1.setPower(100);
 
